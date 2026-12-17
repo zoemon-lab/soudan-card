@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<title>ソウダンカード｜声に出せない相談を、紙1枚で。受け取ったあとも、とぎれさせない</title>
+<meta name="description" content="「話したいことがある」を紙で出せる相談カードを印刷し、受け取ったあとの対応を記録します。小学生向け・中学生向け・ひとこと版の3種類。だれと話したいか、いつがいいかを選ぶだけでも出せます。受け付けは「まだ話していない」「次に声をかける日」を知らせ、急ぎのサインにも気づけるようにします。PINで暗号化。">
+<meta name="theme-color" content="#be185d">
+<meta property="og:title" content="ソウダンカード｜声に出せない相談を、紙1枚で。受け取ったあとも、とぎれさせない">
+<meta property="og:type" content="website">
+<meta property="og:description" content="「話したいことがある」を紙で出せる相談カードを印刷し、受け取ったあとの対応を記録します。小学生向け・中学生向け・ひとこと版の3種類。だれと話したいか、いつがいいかを選ぶだけでも出せます。受け付けは「まだ話していない」「次に声をかける日」を知らせ、急ぎのサインにも気づけるようにします。PINで暗号化。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ソウダンカード">
+<style id="pagecss">@page{size:A4 portrait;margin:10mm}</style>
+<style>
+:root{--a:#be185d}
+:root{
+  --bg:#f4f6f8; --card:#fff; --text:#1f2a30; --muted:#67757d; --line:#e0e6ea; --line2:#bccad2;
+  --a3:color-mix(in srgb,var(--a) 13%,#fff); --a2:color-mix(in srgb,var(--a) 78%,#000);
+  --r:#e0453a; --b:#2f6fd6; --o:#f08a24; --g:#22a06b;
+  --shadow:0 6px 24px rgba(20,40,60,.08); --rad:18px;
+  --font:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans","Zen Maru Gothic","Yu Gothic UI","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1417;--card:#181f23;--text:#e5ecef;--muted:#98a6ad;--line:#2a3439;--line2:#45535a;
+    --a3:color-mix(in srgb,var(--a) 22%,#181f23);--a2:color-mix(in srgb,var(--a) 60%,#fff);--shadow:0 6px 24px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hide{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 14px calc(60px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;cursor:pointer}
+.logo .ic{width:40px;height:40px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;flex:none;font-family:"Hiragino Sans",sans-serif}
+.logo small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
+nav.tabs button{flex:none;padding:9px 15px;border-radius:999px;font-weight:800;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+nav.tabs button.on{background:var(--a);border-color:var(--a);color:#fff}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px;border:1px solid var(--line)}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.card h2 .sub{font-size:12.5px;color:var(--muted);font-weight:700}
+.card h2 .r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:14px 0 6px}
+.muted{color:var(--muted)}.small{font-size:13px}.b{font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lbl{font-weight:800;font-size:13.5px;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:800;background:var(--a3);color:var(--a2);white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.main{background:var(--a);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn.sm{padding:6px 12px;font-size:13.5px}
+.btn.warn{background:var(--r);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:800;border:2px solid var(--line);white-space:nowrap}
+.chip.on{background:var(--a);border-color:var(--a);color:#fff}
+.chip.sm{padding:3px 9px;font-size:12.5px}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap;border:1px solid var(--line)}
+.seg button{padding:6px 11px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--a2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.inp{border:2px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);min-width:0}
+.inp:focus{outline:none;border-color:var(--a)}
+.w100{width:100%}.w4{width:4.5em}.w6{width:6.5em}.w9{width:9.5em}.w12{width:13em}.w16{width:17em}
+input[type=date].inp{width:10.2em;padding:6px 6px}
+input[type=time].inp{width:7em;padding:6px 6px}
+textarea.inp{width:100%;min-height:110px;resize:vertical;line-height:1.6}
+.fld{display:block;margin:0 0 10px}
+.fld>span{display:block;font-weight:800;font-size:13px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.ck{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.ck input[type=checkbox],.ck input[type=radio]{width:18px;height:18px;accent-color:var(--a)}
+.xbtn{width:30px;height:30px;border-radius:50%;color:var(--muted);font-weight:900;flex:none}
+.xbtn:hover{background:#ffe3e7;color:var(--r)}
+.note{background:var(--a3);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+.warnbox{background:#fff3e0;color:#8a4b00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+@media (prefers-color-scheme:dark){.warnbox{background:#3a2a12;color:#ffcf8a}}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.badge.on{background:var(--a3);color:var(--a2);border-color:transparent}
+.tblw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;background:var(--card)}
+.t th,.t td{border:1px solid var(--line);padding:5px 8px;font-size:14px;vertical-align:middle}
+.t th{background:var(--bg);font-size:13px;text-align:left}
+.t td.n,.t th.n{text-align:center}
+.t input.inp{padding:4px 6px;border-radius:8px}
+.empty{padding:28px 10px;text-align:center;color:var(--muted);font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+.stat>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:800}
+footer{margin-top:20px;text-align:center}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+.dlg-h{padding:14px 18px;font-weight:900;font-size:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dlg-b{padding:14px 18px;max-height:70vh;overflow:auto}
+.dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:#1f2a30;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:99;display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+#toast button{color:#9ee7ff;font-weight:900}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  .wrap,dialog,#toast{display:none!important}
+  #print{display:block;color:#000;font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+}
+@media (max-width:560px){.card{padding:14px 12px}.logo{font-size:19px}}
+
+/* ===== このアプリ ===== */
+.it{border:2px solid var(--line);border-left:9px solid var(--c,var(--line2));border-radius:14px;padding:10px 12px;margin:0 0 9px;background:var(--card);width:100%;text-align:left;display:block}.it .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.al{background:#fee2e2;color:#7f1d1d;border-radius:14px;padding:11px 14px;margin:0 0 12px;font-weight:700}
+.lg{border-left:3px solid var(--line2);padding:2px 0 8px 12px;margin-left:6px;position:relative}.lg::before{content:'';position:absolute;left:-7px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--a)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"><div class="ic">相</div><div>ソウダンカード<small>相談カードと受け付けの記録</small></div></div>
+    <div class="hdr-r" id="hdrR"></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+  <footer class="small muted">データはこの端末（ブラウザ）の中だけに保存され、どこにも送信されません。ときどき「バックアップ」から書き出しを。</footer>
+</div>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<div id="toast"><span id="toastMsg"></span><button id="toastBtn" class="hide"></button></div>
+<script>
+'use strict';
+/* ===== 共通の道具（_app-shell/base.js から入れたもの） ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const pad2=n=>String(n).padStart(2,'0');
+const WD='日月火水木金土';
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const jpD=s=>{if(!s)return '';const d=parseD(s);return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
+let toastT;
+function toast(msg,btn,fn){const t=$('#toast');$('#toastMsg').textContent=msg;const b=$('#toastBtn');
+  if(btn){b.textContent=btn;b.classList.remove('hide');b.onclick=()=>{t.classList.remove('on');fn&&fn()}}else b.classList.add('hide');
+  t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),btn?6000:2200)}
+function download(name,text,type='application/json'){const blob=text instanceof Blob?text:new Blob([text],{type:type+';charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function downloadCSV(name,rows){download(name,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv')}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept||'';
+  i.onchange=()=>{const f=i.files[0];if(!f)return res(null);const r=new FileReader();r.onload=()=>res({name:f.name,text:r.result});r.readAsText(f)};i.click()})}
+/* ダイアログ：html を出して、ボタンの data-v を返す */
+function dialogOpen(title,body,buttons=[['閉じる','ghost','close']],onOpen){
+  return new Promise(res=>{const d=$('#dlg');
+    d.innerHTML=`<div class="dlg-h">${title}</div><div class="dlg-b">${body}</div><div class="dlg-f">${buttons.map(([t,c,v])=>`<button class="btn ${c}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    d.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&b.parentElement.classList.contains('dlg-f')){const bi=[...b.parentElement.children].indexOf(b);const v=buttons[bi]&&buttons[bi][2]!==undefined?buttons[bi][2]:b.dataset.v;const data={};$$('[name]',d).forEach(el=>data[el.name]=el.type==='checkbox'?el.checked:el.value);d.close();res({v,data})}};
+    d.oncancel=()=>res({v:'close',data:{}});
+    d.showModal();onOpen&&onOpen(d)})}
+async function confirmBox(msg,ok='OK',cls='main'){const r=await dialogOpen('確認',`<div style="white-space:pre-wrap;font-weight:700">${esc(msg)}</div>`,[['やめる','ghost','no'],[ok,cls,'yes']]);return r.v==='yes'}
+/* 印刷：#print に html を入れて印刷 */
+function printHTML(html,page='A4 portrait',margin='10mm'){
+  $('#print').innerHTML=html;let st=$('#pagecss');if(!st){st=document.createElement('style');st.id='pagecss';document.head.appendChild(st)}
+  st.textContent=`@page{size:${page};margin:${margin}}`;setTimeout(()=>window.print(),80)}
+/* 名簿の貼り付けを1行1人に（番号・タブ・カンマ区切りでもOK） */
+function parseRoster(text){return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+  const cells=l.split(/\t|,|，/).map(s=>s.trim()).filter(Boolean);let no='',name=cells[0]||'';
+  if(cells.length>=2&&/^\d+$/.test(cells[0])){no=cells[0];name=cells[1]}else{const m=l.match(/^(\d+)[\s.．、:：]+(.+)$/);if(m){no=m[1];name=m[2].trim()}}
+  return {no:no||String(i+1),name}}).filter(r=>r.name)}
+function registerSW(){if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* バックアップ（このアプリのデータだけを書き出し・読みこみ） */
+(function(){const ft=document.querySelector('footer');if(!ft||ft.querySelector('.bk-btn'))return;
+const seg=location.pathname.split('/').filter(s=>s&&!/\.html?$/.test(s));const slug=decodeURIComponent(seg[seg.length-1]||'app');
+const mine=k=>k===slug||k.startsWith(slug+'.')||k.startsWith(slug+'-')||k.startsWith(slug+'_');
+const b=document.createElement('button');b.className='btn sm ghost bk-btn';b.textContent='💾 バックアップ';b.style.marginLeft='6px';ft.appendChild(b);
+b.onclick=async()=>{const keys=Object.keys(localStorage).filter(mine);const r=await dialogOpen('バックアップ',`<p>この端末に保存されている「${esc(document.title.split('｜')[0])}」のデータを、ファイルに書き出したり、書き出したファイルからもどしたりできます。</p><p class="small muted">いま保存されているデータ：${keys.length}件。写真など一部のアプリの画像は入りません。</p>`,[['とじる','ghost',0],['ファイルからもどす','',2],['書き出す','main',1]]);
+ if(r.v===1){const data={};keys.forEach(k=>data[k]=localStorage.getItem(k));const d=new Date();download(`${slug}_バックアップ_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,JSON.stringify({app:slug,at:d.toISOString(),data}))}
+ if(r.v===2){const f=await pickFile('.json,application/json');if(!f)return;let o;try{o=JSON.parse(f.text)}catch(e){toast('読みこめないファイルです');return}if(!o||!o.data||(o.app&&o.app!==slug)){toast('このアプリのバックアップではありません');return}if(!await confirmBox('いまのデータをバックアップの内容に置きかえます。よろしいですか？','もどす'))return;Object.keys(localStorage).filter(mine).forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>{if(mine(k))localStorage.setItem(k,v)});location.reload()}}})();
+
+/*ZM ぞえもんのマーク*/(function(){if(document.querySelector('.zm-badge,.zm-foot'))return;const I='data:image/webp;base64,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';const st=document.createElement('style');st.textContent='.zm-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 2px;border:1px solid #e7e5e4;border-radius:999px;background:#fff;color:#57534e;font-size:12px;font-weight:700;white-space:nowrap;line-height:1}.zm-badge img{width:28px;height:28px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-foot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#78716c}.zm-foot img{width:22px;height:22px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-badge,.zm-foot a{text-decoration:none!important;cursor:pointer}.zm-badge{color:#57534e!important}.zm-foot a{display:inline-flex;align-items:center;gap:6px;color:inherit!important;padding:6px 8px}.zm-badge:focus-visible,.zm-foot a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}@media print{.zm-badge,.zm-foot{display:none!important}}';document.head.appendChild(st);const h=document.querySelector('header.top');if(h){const b=document.createElement('a');b.className='zm-badge';b.href='https://www.instagram.com/zoemon123/';b.target='_blank';b.rel='noopener noreferrer';b.title='ぞえもんのInstagramをひらく';b.innerHTML='<img src="'+I+'" alt="ぞえもん">ぞえもん';h.appendChild(b)}const f=document.querySelector('footer');if(f){const d=document.createElement('div');d.className='zm-foot';d.innerHTML='<a href="https://www.instagram.com/zoemon123/" target="_blank" rel="noopener noreferrer" title="ぞえもんのInstagramをひらく"><img src="'+I+'" alt=""><span>ぞえもんの先生アプリ　© 2026 zoemon-lab</span></a>';f.appendChild(d)}})();/*/ZM*/
+
+/* ===== このアプリ ===== */
+/* ===== PINでの暗号化保存（AES-GCM・PBKDF2） ===== */
+const LK={key:null,salt:null,q:Promise.resolve(),idle:0,timer:null};
+const lkB64=u=>{const a=new Uint8Array(u);let b='';for(let i=0;i<a.length;i+=8192)b+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(b)};const lkUnb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function lkDerive(pin,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function lkEnc(text){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},LK.key,new TextEncoder().encode(text));return JSON.stringify({enc:1,salt:lkB64(LK.salt),iv:lkB64(iv),ct:lkB64(ct)})}
+function lkIsEnc(raw){try{return JSON.parse(raw||'null')?.enc===1}catch(e){return false}}
+function lkWrite(key,text){LK.q=LK.q.then(async()=>{localStorage.setItem(key,LK.key?await lkEnc(text):text)}).catch(e=>toast('保存できませんでした'));return LK.q}
+async function lkOpen(key,pin){const o=JSON.parse(localStorage.getItem(key));const salt=lkUnb64(o.salt);const k=await lkDerive(pin,salt);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:lkUnb64(o.iv)},k,lkUnb64(o.ct));LK.key=k;LK.salt=salt;return new TextDecoder().decode(pt)}
+async function lkSetPin(pin){LK.salt=crypto.getRandomValues(new Uint8Array(16));LK.key=await lkDerive(pin,LK.salt)}
+function lkClear(){LK.key=null;LK.salt=null}
+function lkScreen(key,onOpen,title){$('#tabs').innerHTML='';$('#main').innerHTML=`<div class="card" style="max-width:380px;margin:40px auto;text-align:center"><div style="font-size:42px">🔒</div><h3>${esc(title||'PINを入れてください')}</h3><input class="inp" type="password" inputmode="numeric" autocomplete="off" id="lkPin" style="font-size:24px;text-align:center;width:200px"><div><button class="btn main" id="lkGo" style="margin-top:10px">ひらく</button></div><p class="small muted" id="lkMsg">記録はこのPINで暗号化して保存されています。</p></div>`;const go=async()=>{const p=$('#lkPin').value;if(!p)return;$('#lkMsg').textContent='確認しています…';try{const t=await lkOpen(key,p);onOpen(t)}catch(e){$('#lkMsg').textContent='PINがちがいます';$('#lkPin').value='';$('#lkPin').focus()}};$('#lkGo').onclick=go;$('#lkPin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('#lkPin')?.focus(),50)}
+function lkIdle(min){LK.idle=min;const reset=()=>{clearTimeout(LK.timer);if(LK.key&&LK.idle>0)LK.timer=setTimeout(()=>{LK.q.then(()=>location.reload())},LK.idle*60000)};['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,reset,{passive:true}));reset()}
+
+/* ===== 共通：画面の小道具（appStart・data-b のつなぎこみ・data-act） ===== */
+const APP={o:null,pd:false,pend:false,on:false};let S={};
+const addD=(k,n)=>{const d=parseD(k);d.setDate(d.getDate()+n);return ymd(d)};
+const today=()=>ymd(new Date());
+const t5=s=>{const m=String(s||'').match(/^(\d{1,2}):(\d{2})/);return m?pad2(+m[1])+':'+m[2]:''};
+const tmin=s=>{const m=String(s||'').match(/(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:null};
+const seg1=(o,k)=>o==null?undefined:k[0]==='#'?o.find(x=>x.id===k.slice(1)):o[k];
+function getP(p){return p.split('.').reduce(seg1,S)}
+function setP(p,v){const a=p.split('.');const k=a.pop();const o=a.reduce(seg1,S);if(o)o[k]=v}
+function save(){try{const t=JSON.stringify(S);if(APP.o.write)APP.o.write(t);else localStorage.setItem(APP.o.key,t)}catch(e){toast('保存できませんでした（端末の空きが足りないかもしれません）')}}
+const F=(lab,html)=>`<label class="fld"><span>${lab}</span>${html}</label>`;
+const I=(p,o={})=>`<input class="inp ${o.c??(o.t==='date'||o.t==='time'?'':'w100')}" type="${o.t||'text'}" data-b="${p}" ${o.r?'data-r="1"':''} value="${esc(o.t==='time'?t5(getP(p)):getP(p)??'')}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.x||''}>`;
+const TA=(p,o={})=>`<textarea class="inp" data-b="${p}" ${o.r?'data-r="1"':''} style="min-height:${o.h||70}px" ${o.ph?`placeholder="${esc(o.ph)}"`:''}>${esc(getP(p)??'')}</textarea>`;
+const OPT=(L,v)=>L.map(x=>{const [a,b]=Array.isArray(x)?x:[x,x];return `<option value="${esc(a)}" ${String(a)===String(v??'')?'selected':''}>${esc(b)}</option>`}).join('');
+const SEL=(p,L,o={})=>`<select class="inp ${o.c||''}" data-b="${p}" ${o.n?'data-n="1"':''} ${o.r===0?'':'data-r="1"'} ${o.x||''}>${OPT(L,getP(p))}</select>`;
+const CK=(p,lab,o={})=>`<label class="ck"><input type="checkbox" data-b="${p}" ${o.r===0?'':'data-r="1"'} ${getP(p)?'checked':''}>${lab}</label>`;
+const SEG=(p,L)=>`<div class="seg">${L.map(x=>{const [a,b]=Array.isArray(x)?x:[x,x];const on=String(getP(p)??'')===String(a);return `<button data-set="${p}" data-val="${esc(a)}" class="${on?'on':''}" aria-pressed="${on}">${esc(b)}</button>`}).join('')}</div>`;
+const B=(act,lab,c='')=>`<button class="btn ${c}" data-act="${esc(act)}">${lab}</button>`;
+const X=(act,l='消す')=>`<button class="xbtn" data-act="${esc(act)}" aria-label="${l}">×</button>`;
+function render(){const o=APP.o;const ae=document.activeElement;const fk=ae&&ae!==document.body&&(ae.dataset?.b||ae.id);const ss=ae?.tagName==='TEXTAREA'||ae?.type==='text'||ae?.type==='search'?ae.selectionStart:null;
+ $('#tabs').innerHTML=(o.tabs||[]).map(([k,n])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}">${n}</button>`).join('');
+ $('#main').innerHTML=(o.views[S.tab]||Object.values(o.views)[0])();
+ if(fk){const e=$$('[data-b]',$('#main')).find(x=>x.dataset.b===fk)||document.getElementById(fk);if(e&&e!==document.activeElement){e.focus({preventScroll:true});if(ss!=null)try{e.setSelectionRange(ss,ss)}catch(x){}}}
+ o.after?.()}
+/* 入力のあとの書きなおしは、ボタンを押している途中なら離すまで待つ（押したボタンが消えないように） */
+function later(){APP.pend=true;setTimeout(()=>{if(!APP.pd&&APP.pend){APP.pend=false;render()}},0)}
+function appStart(o){APP.o=o;S=o.def();try{const j=JSON.parse((o.raw!==undefined?o.raw:localStorage.getItem(o.key))||'null');if(j&&j.v===S.v)S={...S,...j}}catch(e){}
+ o.init?.();
+ if(APP.on)return render();APP.on=true;
+ document.addEventListener('pointerdown',()=>{APP.pd=true},true);['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{APP.pd=false;if(APP.pend)setTimeout(()=>{if(APP.pend){APP.pend=false;render()}},20)},true));
+ document.addEventListener('click',e=>{const t=e.target;let el;
+  if(el=t.closest('[data-tab]')){S.tab=el.dataset.tab;save();render();scrollTo(0,0);return}
+  if(el=t.closest('[data-set]')){const cur=getP(el.dataset.set);setP(el.dataset.set,typeof cur==='number'?+el.dataset.val:el.dataset.val);APP.o.chg?.(el.dataset.set,el.dataset.val);save();render();return}
+  if((el=t.closest('[data-act]'))&&!el.disabled){const a=el.dataset.act.split(':');const f=APP.o.act[a[0]];if(f)f(...a.slice(1),el)}});
+ document.addEventListener('change',e=>{const t=e.target;if(t.dataset?.b){let v=t.type==='checkbox'?t.checked:t.value;if(t.type==='number'||t.type==='range'||t.dataset.n)v=v===''?'':+v;setP(t.dataset.b,v);APP.o.chg?.(t.dataset.b,v);save();if(t.dataset.r)later()}else APP.o.change?.(t,e)});
+ document.addEventListener('input',e=>APP.o.input?.(e.target,e));
+ $('#logo').onclick=()=>{S.tab=(o.tabs&&o.tabs[0]||[])[0]||S.tab;render()};
+ render();registerSW()}
+
+/* ===== 共通：PINのつけはずし・暗号化した受けわたしファイル（先に LOCK と UI） ===== */
+const lockCard=(t='名前や配慮のことを入れるアプリです。PINをつけると、暗号化して保存します。')=>`<div class="card"><h2>🔒 PIN ${LK.key?'<span class="badge on">ついています</span>':'<span class="badge">まだありません</span>'}</h2><p class="small">${t}</p><div class="row">${LK.key?B('pinoff','PINをはずす','ghost')+`<label class="ck">さわらないと ${SEL('ai',[[3,'3分'],[5,'5分'],[10,'10分'],[30,'30分']],{n:1})} で閉じる</label>`:B('pinon','PINをつける','main')}</div><p class="small muted">PINを忘れると、だれにも開けられません。ときどきバックアップを書き出してください（バックアップも、同じPINで守られます）。</p></div>`;
+const lockNag=()=>LK.key?'':`<div class="warnbox">🔓 まだPINがありません。子どもや家庭のことを入れる前に、つけておくと安心です。　${B('pinon','PINをつける','sm main')}</div>`;
+const pin2=async(title,ok)=>{const {v,data}=await dialogOpen(title,'<label class="fld"><span>PIN（4けた以上。長いほど安全）</span><input class="inp w100" name="a" type="password" autocomplete="new-password"></label><label class="fld"><span>もう一度</span><input class="inp w100" name="b" type="password" autocomplete="new-password"></label>',[['やめる','ghost','close'],[ok,'main','ok']]);if(v!=='ok')return null;if(data.a.length<4){toast('4けた以上にしてください');return null}if(data.a!==data.b){toast('2つがちがいます');return null}return data.a};
+const lockAct={async pinon(){const p=await pin2('PINをつける','つける');if(!p)return;await lkSetPin(p);save();lkIdle(S.ai||5);render();toast('PINをつけました')},async pinoff(){if(await confirmBox('PINをはずすと、暗号化もなくなります。はずしますか？','はずす','warn')){lkClear();save();render()}}};
+function lockStart(o,title){const raw=localStorage.getItem(o.key);const ch=o.chg;const go=r=>{appStart({...o,raw:r??null,write:t=>lkWrite(o.key,t),act:{...lockAct,...o.act},chg(k,v){if(k==='ai')lkIdle(v||5);ch?.(k,v)}});if(LK.key)lkIdle(S.ai||5)};if(lkIsEnc(raw)){lkScreen(o.key,go,title);registerSW()}else go(raw)}
+/* 合言葉つきのファイル：開くには同じ合言葉がいる */
+async function sealFile(name,app,obj){const p=await pin2('受けわたし用の合言葉','ファイルを作る');if(!p)return false;const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const k=await lkDerive(p,salt);const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(obj)));download(name,JSON.stringify({seal:app,salt:lkB64(salt),iv:lkB64(iv),ct:lkB64(ct)}));toast('書き出しました。合言葉は、口頭など別の方法で伝えてください');return true}
+async function openSeal(app){const f=await pickFile('.json,application/json');if(!f)return null;let o;try{o=JSON.parse(f.text)}catch(e){}if(!o||o.seal!==app){toast('このアプリの受けわたしファイルではありません');return null}const {v,data}=await dialogOpen('合言葉','<input class="inp w100" name="p" type="password" autocomplete="off" placeholder="ファイルを作った人から聞いた合言葉">',[['やめる','ghost','close'],['開く','main','ok']]);if(v!=='ok')return null;try{const k=await lkDerive(data.p,lkUnb64(o.salt));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:lkUnb64(o.iv)},k,lkUnb64(o.ct))))}catch(e){toast('合言葉がちがいます');return null}}
+
+const TP=['友だち','学級','勉強','部活動','進路','家のこと','体・健康','自分のこと','ネット・SNS','先生のこと','その他'];
+const ST=[['0','受け取った','#dc2626'],['1','話した・つづける','#d97706'],['2','見守り','#2563eb'],['3','おわり','#64748b']];
+const HOW=['カード','声をかけてきた','友だちから聞いた','保護者から','アンケート','先生が気づいた'];
+/* 急ぎのサイン：本文にあったら、その日のうちに組織で動くようすすめる */
+const SG=[[/死にたい|しにたい|消えたい|きえたい|いなくなりたい|生きて(?:い)?たくない|自殺|リストカット|リスカ|切っ(?:た|て).{0,4}(?:手首|うで|腕)|(?:手首|腕|うで).{0,6}切/,'命にかかわる言葉があります'],[/(?:父|母|親|おや|パパ|ママ|家).{0,14}(?:なぐ|殴|たたか|叩か|け[らっ]|蹴|ごはん.{0,6}(?:ない|くれない)|食べさせ)|帰りたくない|家に帰るのがこわ/,'家庭での安全にかかわる言葉があります（虐待の疑いは、学校に通告の義務があります）'],[/(?:体|からだ|胸|むね|おしり).{0,8}さわ|裸|はだか.{0,6}(?:写真|送)|写真.{0,10}(?:送れ|送って|ばらま|おど)/,'性的な被害が疑われる言葉があります。くわしく聞き出さず、専門の機関につないでください'],[/(?:なぐ|殴|け[らっ]|蹴)(?:ら|っ)|お金.{0,8}(?:とら|取ら|わたせ|要求)|おどされ|脅さ/,'暴力・金品の被害が疑われます']];
+const sign=t=>SG.filter(x=>x[0].test(t||'')).map(x=>x[1]);
+const def=()=>({v:1,tab:'li',ai:5,L:[],fl:'o',q:'',pk:'j',pn:'a',to:['担任の先生','保健室の先生','ほかの学年の先生','スクールカウンセラー'],box:'保健室の前のポスト',ans:'2日',tel:[['24時間子供SOSダイヤル','0120-0-78310','夜も休みの日も'],['チャイルドライン','0120-99-7777','18さいまで・16時〜21時']],ab:true,m:today().slice(0,7)});
+const days=k=>Math.round((parseD(today())-parseD(k))/864e5);
+const need=x=>{if(x.s==='3')return '';if(x.s==='0'&&days(x.d)>=1)return `受け取って${days(x.d)}日、まだ話していません`;if(x.nx&&x.nx<=today())return x.nx===today()?'きょう声をかける日です':`声をかける日（${jpD(x.nx)}）をすぎています`;if(x.s==='1'&&!x.nx)return '次に声をかける日が決まっていません';return ''};
+const col=x=>x.u==='2'?'#dc2626':ST[+x.s][2];
+const VIEWS={li(){const L=S.L.filter(x=>(S.fl==='a'||(S.fl==='o'?x.s!=='3':x.s==='3'))&&(!S.q||(x.n+x.cl+x.t+x.tp.join('')).includes(S.q))).sort((a,b)=>(b.u==='2')-(a.u==='2')||!!need(b)-!!need(a)||b.d.localeCompare(a.d));const ur=S.L.filter(x=>x.s!=='3'&&(x.u==='2'||sign(x.t).length));const nd=S.L.filter(need);return lockNag()+(ur.length?`<div class="al">🚨 急ぎの相談が ${ur.length}件あります。1人で抱えず、きょうのうちに管理職・養護教諭・生徒指導と共有してください。</div>`:'')+(nd.length?`<div class="warnbox">⏰ 声をかけたい相談が ${nd.length}件あります。</div>`:'')+`<div class="card"><h2>相談 <span class="r">${B('new','＋ 受け付ける','sm main')}</span></h2><div class="row">${SEG('fl',[['o','つづいている'],['e','おわり'],['a','ぜんぶ']])}${I('q',{ph:'さがす',c:'w12',r:1})}</div></div>${L.map(x=>`<button class="it" style="--c:${col(x)}" data-act="ed:${x.id}"><div class="h"><b>${esc([x.cl,x.n].filter(Boolean).join(' ')||'（名前なし）')}</b>${x.u==='2'?'<span class="badge" style="background:#dc2626;color:#fff">急ぎ</span>':''}<span class="badge">${ST[+x.s][1]}</span>${x.tp.map(t=>`<span class="badge on">${t}</span>`).join('')}<span class="small muted" style="margin-left:auto">${jpD(x.d)} ${x.h}</span></div><div class="small" style="margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(x.t)}</div>${need(x)?`<div class="small b" style="color:#d97706">⏰ ${need(x)}</div>`:''}${x.by?`<div class="small muted">担当：${esc(x.by)}${x.nx?`　次：${jpD(x.nx)}`:''}</div>`:''}</button>`).join('')||`<div class="card"><div class="empty">ありません${S.L.length?'':'<br>'+B('demo','見本を見る','sm ghost')}</div></div>`}`},
+ pr(){return `<div class="card"><h2>相談カードを印刷</h2>${SEG('pk',[['s','小学生向け（ひらがな多め）'],['j','中学生向け'],['m','ひとこと版（小さい）']])}${F('話したい相手（「、」で区切る）',`<input class="inp w100" id="toT" value="${esc(S.to.join('、'))}" style="margin-top:8px">`)}<div class="grid2">${F('出す所',I('box'))}${F('何日以内に声をかけるか',I('ans'))}</div>${CK('ab','相談できる電話ものせる')}<div class="row" style="margin-top:10px">${B('print','カードを印刷','main')}${B('poster','ポストに貼る案内を印刷','')}</div></div><div class="card"><h2>相談できる電話 <span class="r">${B('ta','＋','sm')}</span></h2>${S.tel.map((t,i)=>`<div class="row" style="margin-bottom:6px">${I(`tel.${i}.0`,{c:'w16'})}${I(`tel.${i}.1`,{c:'w12'})}${I(`tel.${i}.2`,{c:'w12'})}${X('td:'+i)}</div>`).join('')}<p class="small muted">番号と時間は、配る前に公式のページで確かめてください。0120の番号は、海外からはかけられないことがあります。海外では、現地でつながる窓口に書きかえてください。</p></div><div class="card"><h2>カードを置く前に決めること</h2><ul style="margin:0;padding-left:1.3em;line-height:1.9"><li>毎日、だれが・何時にポストを開けるか（休んだときの代わりも）</li><li>何日以内に、だれが声をかけるか。声のかけ方（みんなの前で呼ばない）</li><li>急ぎの内容のときに、だれへ何分以内に伝えるか</li><li>全員に同じカードを配り、白紙でも出してよいことにすると、書いた子が目立ちません</li></ul></div>`},
+ st(){const ms=[...new Set([today().slice(0,7),...S.L.map(x=>x.d.slice(0,7))])].sort().reverse();const L=S.L;const c=TP.map(t=>[t,L.filter(x=>x.tp.includes(t)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...c.map(x=>x[1]));const r=L.filter(x=>x.lg.length).map(x=>Math.max(0,Math.round((parseD(x.lg[0].d)-parseD(x.d))/864e5)));return `<div class="stat"><div><b>${L.length}</b><span>受け付けた相談</span></div><div><b>${L.filter(x=>x.s!=='3').length}</b><span>つづいている</span></div><div><b>${r.length?(sum(r)/r.length).toFixed(1):'—'}</b><span>はじめて話すまでの日数</span></div></div><div class="card"><h2>内容</h2>${c.map(x=>`<div class="row" style="margin:5px 0"><b style="width:7em">${x[0]}</b><span style="height:16px;border-radius:8px;background:var(--a);width:${x[1]/mx*50}%"></span>${x[1]}</div>`).join('')||'<div class="empty">まだありません</div>'}</div><div class="card"><h2>月ごと</h2><div class="tblw"><table class="t"><tr><th>月</th><th class="n">件数</th><th class="n">急ぎ</th></tr>${ms.map(m=>`<tr><td>${m}</td><td class="n">${L.filter(x=>x.d.startsWith(m)).length}</td><td class="n">${L.filter(x=>x.d.startsWith(m)&&x.u==='2').length}</td></tr>`).join('')}</table></div><p class="small muted">件数が増えるのは、相談しやすくなった印でもあります。少なければよい、とは限りません。</p></div>`},
+ set(){return lockCard('相談の内容は、とくに大切な情報です。PINをつけて使ってください。')+`<div class="card"><h2>聞くときの約束</h2><ul style="margin:0;padding-left:1.3em;line-height:1.9"><li>まず「話してくれてありがとう」。助言より先に、最後まで聞く。</li><li>「だれにも言わない」とは約束しない。「あなたを守るために、必要な先生とだけ共有するよ」と伝える。</li><li>命・虐待・性的な被害が疑われるときは、くわしく聞き出そうとせず、本人の言葉のまま記録して、すぐに管理職へ。</li><li>記録は、事実と本人の言葉を分けて書く。先生の推測は「〜と感じた」と書く。</li></ul></div>`}};
+async function edit(x,isN){const {v,data}=await dialogOpen(isN?'受け付ける':'相談',`<div class="row"><input class="inp" type="date" name="d" value="${x.d}"><select class="inp" name="h">${OPT(HOW,x.h)}</select><select class="inp" name="u">${OPT([['0','ふつう'],['1','早めに'],['2','急ぎ']],x.u)}</select></div><div class="row" style="margin-top:8px"><input class="inp w6" name="cl" value="${esc(x.cl)}" placeholder="組"><input class="inp" style="flex:1;min-width:140px" name="n" value="${esc(x.n)}" placeholder="名前（匿名なら空のまま）"></div><div class="chips" style="margin:8px 0">${TP.map((t,i)=>`<label class="ck"><input type="checkbox" name="t${i}" ${x.tp.includes(t)?'checked':''}>${t}</label>`).join('')}</div><textarea class="inp w100" name="t" style="min-height:90px" placeholder="カードの内容・本人の言葉（そのまま）">${esc(x.t)}</textarea><div id="sg"></div><div class="row" style="margin-top:8px"><label class="ck">状態 <select class="inp" name="s">${OPT(ST.map(s=>[s[0],s[1]]),x.s)}</select></label><label class="ck">担当 <input class="inp w9" name="by" value="${esc(x.by)}"></label><label class="ck">次に声をかける日 <input class="inp" type="date" name="nx" value="${x.nx||''}"></label></div><h3 style="margin:14px 0 6px">対応の記録</h3>${x.lg.map(l=>`<div class="lg"><span class="small muted">${jpD(l.d)} ${esc(l.by||'')}</span><br>${esc(l.t)}</div>`).join('')}<textarea class="inp w100" name="lt" style="min-height:60px" placeholder="きょうの対応を足す（だれと、何を話したか）"></textarea>`,[...(isN?[]:[['消す','warn','del']]),['やめる','ghost','close'],['残す','main','ok']],d=>{const f=()=>{const s=sign($('[name=t]',d).value);$('#sg',d).innerHTML=s.length?`<div class="al" style="margin:8px 0 0">🚨 ${s.join('<br>')}<br>きょうのうちに、管理職・養護教諭へ伝えてください。</div>`:''};$('[name=t]',d).addEventListener('input',f);f()});if(v==='ok'){const sg=sign(data.t).length;Object.assign(x,{d:data.d||today(),h:data.h,u:sg?'2':data.u,cl:data.cl.trim(),n:data.n.trim(),t:data.t.trim(),s:data.s,by:data.by.trim(),nx:data.nx,tp:TP.filter((t,i)=>data['t'+i])});if(data.lt.trim()){x.lg.push({d:today(),t:data.lt.trim(),by:data.by.trim()});if(x.s==='0')x.s='1'}}return v}
+const cardH=k=>{const to=S.to.map(t=>`□ ${esc(t)}`).join('　');const ln=n=>`<div style="border-bottom:.25mm solid #888;height:9mm"></div>`.repeat(n);const ft=S.ab?`<div style="font-size:8pt;border-top:.25mm dashed #888;padding-top:1.2mm;margin-top:auto">${S.tel.map(t=>`${esc(t[0])} <b>${esc(t[1])}</b>（${esc(t[2])}）`).join('　')}</div>`:'';
+ if(k==='m')return `<div style="height:68mm;border:.3mm solid #be185d;border-radius:3mm;padding:3.5mm 5mm;box-sizing:border-box;display:flex;flex-direction:column;break-inside:avoid"><b style="font-size:12.5pt">話したいことが あります</b><div style="font-size:10.5pt;line-height:1.9;margin-top:1mm">　　年　　組　名前（　　　　　　　　　　）<br>${to}<br>□ 今日　□ 今週のうちに　□ いつでも<br>ひとこと（書かなくてもOK）</div>${ln(1)}</div>`;
+ if(k==='s')return `<div style="height:134mm;border:.4mm solid #be185d;border-radius:4mm;padding:5mm 7mm;box-sizing:border-box;display:flex;flex-direction:column;break-inside:avoid"><b style="font-size:17pt">そうだんカード</b><div style="font-size:11pt">書けるところだけで いいです。○をつけるだけでも だいじょうぶ。</div><div style="font-size:12pt;line-height:2">　　年　　組　なまえ（　　　　　　　　　　　　　）<br><b>なんのこと？</b>　友だち・べんきょう・おうち・からだ・クラス・そのほか<br><b>だれと 話したい？</b>　${to}<br><b>いつがいい？</b>　きょう ・ こんしゅう ・ いつでも<br><b>いまの気もち</b>　😊　😐　😟　😢　😠</div>${ln(2)}<div style="font-size:9.5pt;margin-top:2mm">${esc(S.box)}に 入れてね。${esc(S.ans)}いないに 先生が 声をかけます。</div>${ft}</div>`;
+ return `<div style="height:134mm;border:.4mm solid #be185d;border-radius:4mm;padding:5mm 7mm;box-sizing:border-box;display:flex;flex-direction:column;break-inside:avoid"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15pt">相談カード</b><span style="font-size:9pt">書ける所だけで大丈夫です</span></div><div style="font-size:10.5pt;line-height:1.95">　　年　　組　　番　名前（　　　　　　　　　　　）　□ 名前は書きたくない<br><b>内容</b>　${TP.map(t=>'□'+t).join(' ')}<br><b>話したい人</b>　${to}<br><b>いつ</b>　□ 今日のうちに　□ 今週中　□ いつでも　□ 読んでくれるだけでいい<br><b>どうやって</b>　□ 直接話す　□ 手紙で返してほしい　□ 友だちといっしょに</div><div style="font-size:10pt;margin-top:1mm">書いておきたいこと</div>${ln(3)}<div style="font-size:8.5pt;margin-top:2mm">出す所：${esc(S.box)}　${esc(S.ans)}以内に、目立たないように声をかけます。あなたや友だちの命や体を守るために必要なときは、ほかの先生の力も借ります。</div>${ft}</div>`};
+const ACT={async new(){const x={id:uid(),d:today(),h:HOW[0],u:'0',cl:'',n:'',tp:[],t:'',s:'0',by:'',nx:'',lg:[]};if(await edit(x,1)==='ok'){S.L.push(x);save();render()}},async ed(id){const x=S.L.find(y=>y.id===id);const v=await edit(x);if(v==='del'){if(await confirmBox('この相談の記録を消しますか？ もどせません。','消す','warn'))S.L=S.L.filter(y=>y!==x)}save();render()},ta(){S.tel.push(['','','']);save();render()},td(i){S.tel.splice(+i,1);save();render()},
+ print(){const n=S.pk==='m'?8:2;printHTML(`<div style="display:grid;grid-template-columns:repeat(${S.pk==='m'?2:1},1fr);gap:${S.pk==='m'?'1.5mm 3mm':'5mm'}">${cardH(S.pk).repeat(n)}</div>`,'A4 portrait',S.pk==='m'?'6mm 10mm':'10mm 13mm')},poster(){printHTML(`<div style="text-align:center;border:1.2mm solid #be185d;border-radius:8mm;padding:14mm 10mm;height:262mm;box-sizing:border-box"><div style="font-size:60pt">📮</div><div style="font-size:36pt;font-weight:900;line-height:1.4">話したいこと、<br>入れてください</div><div style="font-size:18pt;line-height:2;margin-top:8mm">小さなことでも、うまく書けなくても大丈夫。<br>友だちのことでも、名前がなくても読みます。<br><b>${esc(S.ans)}以内に、そっと声をかけます。</b></div><div style="font-size:16pt;margin-top:8mm">話せる人：${S.to.map(esc).join('・')}</div><div style="font-size:14pt;margin-top:12mm;line-height:1.9;border-top:.4mm dashed #888;padding-top:6mm">いますぐ話したいとき<br>${S.tel.map(t=>`${esc(t[0])}　<b style="font-size:19pt">${esc(t[1])}</b>　${esc(t[2])}`).join('<br>')}</div></div>`,'A4 portrait','12mm')},
+ demo(){const m=(d,cl,n,tp,t,s,u,by,nx,lg)=>({id:uid(),d:addD(today(),d),h:HOW[0],u,cl,n,tp,t,s,by,nx:nx==null?'':addD(today(),nx),lg:(lg||[]).map(l=>({d:addD(today(),l[0]),t:l[1],by}))});S.L.push(m(-2,'1-2','見本 A',['友だち'],'グループに入りづらい。だれと話せばいいかわからない。','0','1','',null),m(-9,'2-1','見本 B',['勉強','進路'],'数学がわからなくなって、授業がつらい。','1','0','担任',0,[[-8,'昼休みに15分。文字式からつまずいている。水曜に放課後学習へ。']]),m(-30,'3-1','見本 C',['部活動'],'部活をやめたいと言いにくい。','3','0','顧問・担任',null,[[-29,'本人の話を聞く。'],[-25,'顧問と3人で話し、期間を決めて休む。']]));save();render()}};
+lockStart({key:'soudan-card.v1',def,tabs:[['li','受け付け'],['pr','カードを印刷'],['st','ふりかえり'],['set','PIN・約束']],views:VIEWS,act:ACT,change(t){if(t.id==='toT'){S.to=t.value.split(/[、,]/).map(s=>s.trim()).filter(Boolean);save()}},init(){S.tab='li';S.q=''}},'相談の記録をひらく');
+</script>
+</body>
+</html>
